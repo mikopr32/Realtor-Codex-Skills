@@ -13,9 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
+      max-parallel: 3
       matrix:
-        # Producción 181-199: cadena de voz B aprobada por Michael el 2026-12-26. El 180 vB ya está producido.
-        episode: [181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199]
+        # Reintento de los 9 fallidos del run #4 con max-parallel 3 (límite de concurrencia de ElevenLabs).
+        episode: [181, 184, 188, 191, 193, 194, 196, 197, 198]
     env:
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       ELEVENLABS_VOICE_ID: x1DOrfLtuvhgvW0jYdsS
