@@ -143,7 +143,7 @@ def main() -> None:
         filters = (
             "[1:a]atrim=0:15,asetpts=PTS-STARTPTS[intro];"
             f"[1:a]atrim=15:{background_end:.3f},asetpts=PTS-STARTPTS,volume=-35dB[bg];"
-            "[0:a]aresample=44100,asetpts=PTS-STARTPTS[voice];"
+            "[0:a]aresample=44100,highpass=f=70,lowshelf=g=3:f=180,equalizer=g=2.5:f=3800:w=1,acompressor=threshold=-18dB:ratio=3:attack=10:release=200:makeup=4,aecho=0.85:0.65:38|57:0.22|0.14,asetpts=PTS-STARTPTS[voice];"
             "[bg][voice]amix=inputs=2:duration=first:dropout_transition=0[body];"
             "[1:a]atrim=38:53,asetpts=PTS-STARTPTS,afade=t=out:st=12:d=3[outro];"
             "[intro][body][outro]concat=n=3:v=0:a=1[mix]"
