@@ -14,8 +14,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Calibración: solo 180. Nova amplía a 181-199 tras aprobar.
-        episode: [180]
+        # Producción 181-199: cadena de voz B aprobada por Michael el 2026-12-26. El 180 vB ya está producido.
+episode:  [181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199]
     env:
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       ELEVENLABS_VOICE_ID: x1DOrfLtuvhgvW0jYdsS
