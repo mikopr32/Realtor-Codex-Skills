@@ -1,0 +1,48 @@
+name: Produce AMI episodes 180-199
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/produce-ami-batch-180-199.yml
+permissions:
+  contents: read
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Calibración: solo 180. Nova amplía a 181-199 tras aprobar.
+        episode: [180]
+    env:
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      ELEVENLABS_VOICE_ID: x1DOrfLtuvhgvW0jYdsS
+      EPISODE_NUMBER: ${{ matrix.episode }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validar secret de ElevenLabs
+        run: |
+          if [ -z "$ELEVENLABS_API_KEY" ]; then
+            echo "Falta el secret ELEVENLABS_API_KEY" >&2
+            exit 1
+          fi
+      - name: Instalar ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Reconstruir música oficial
+        run: |
+          cat production/assets/music.b64.part-* | base64 --decode > production/assets/El_Diario_de_AMI.mp3
+      - name: Producir episodio
+        run: python3 production/produce_episode.py
+      - name: Subir artefacto final
+        uses: actions/upload-artifact@v4
+        with:
+          name: episodio-${{ matrix.episode }}-final
+          path: |
+            production/output/Episodio_${{ matrix.episode }}.mp3
+            production/output/Episodio_${{ matrix.episode }}_QA.json
+          retention-days: 30
